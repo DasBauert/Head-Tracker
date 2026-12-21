@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+# user data (settings, calibrations, dataset, model) - never in the repo or a build
+data/
+data-fake/
+backend/build/
+backend/dist/

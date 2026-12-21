@@ -1,0 +1,34 @@
+# Windows installer: npm run dist (builds the backend with PyInstaller first, see scripts/build-backend.mjs)
+appId: com.headtracker.app
+productName: Head Tracker
+copyright: Copyright (c) 2026 DasBauert
+directories:
+  buildResources: build
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md,components.json}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+asarUnpack:
+  - resources/**
+# the bundled Python backend (PyInstaller one-folder build) -> <install dir>/resources/backend
+extraResources:
+  - from: ../backend/dist/headtracker-backend
+    to: backend
+win:
+  executableName: HeadTracker
+  icon: build/icon.ico
+  target:
+    - nsis
+nsis:
+  artifactName: HeadTracker-${version}-setup.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+npmRebuild: false

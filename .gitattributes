@@ -1,0 +1,8 @@
+# Sources use LF everywhere (AGENTS.md), also in Windows checkouts - otherwise
+# core.autocrlf turns them into CRLF and prettier/eslint complain about every line.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.icns binary
+*.jpg binary

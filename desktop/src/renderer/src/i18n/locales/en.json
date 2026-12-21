@@ -1,0 +1,1084 @@
+{
+  "app": {
+    "name": "Head Tracker",
+    "tagline": "Head tracking control center"
+  },
+  "variants": {
+    "dual": "Dual camera",
+    "dual_hint": "Two cameras, coloured markers",
+    "single": "Single IR",
+    "single_hint": "One camera, three IR LEDs"
+  },
+  "sections": {
+    "setup": "Setup",
+    "live": "Live",
+    "tools": "Tools"
+  },
+  "pages": {
+    "overview": {
+      "title": "Overview",
+      "description": "Setup progress and quick start."
+    },
+    "cameras": {
+      "title": "Cameras",
+      "description": "Choose devices, capture mode, exposure and gain.",
+      "single": {
+        "title": "Camera",
+        "description": "Choose the device, capture mode, exposure and gain."
+      }
+    },
+    "marker-colors": {
+      "title": "Marker colours",
+      "description": "Tune the colour thresholds of both markers."
+    },
+    "exclusion-zones": {
+      "title": "Exclusion zones",
+      "description": "Hide image areas that look like a marker."
+    },
+    "calibration": {
+      "title": "Calibration",
+      "description": "Camera intrinsics, stereo pose and world origin.",
+      "single": {
+        "description": "Distance calibration at two stations."
+      }
+    },
+    "head-geometry": {
+      "title": "Head & Markers",
+      "description": "Measure marker and eye offsets on your head."
+    },
+    "tracking": {
+      "title": "Tracking",
+      "description": "Live position, camera views and 3D scene.",
+      "single": {
+        "description": "Live head position from the three IR LEDs."
+      }
+    },
+    "measure": {
+      "title": "Measure point",
+      "description": "Click a point in both cameras to get its 3D position."
+    },
+    "benchmark": {
+      "title": "Benchmark",
+      "description": "Measure camera and detection frame rates."
+    },
+    "dataset": {
+      "title": "Dataset",
+      "description": "Collect and inspect training images."
+    },
+    "udp-monitor": {
+      "title": "UDP monitor",
+      "description": "Watch the packets sent to Unity."
+    },
+    "log-analysis": {
+      "title": "Log analysis",
+      "description": "Find gaps and outliers in a position log."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "All parameters of the selected variant."
+    },
+    "rig": {
+      "title": "Rig",
+      "description": "Where the three LEDs sit and which point is tracked."
+    },
+    "screens": {
+      "title": "Screens & Unity",
+      "description": "Measure your monitors and set up the Unity scene."
+    }
+  },
+  "backend": {
+    "ready": "Backend connected",
+    "starting": "Starting backend…",
+    "failed": "Backend offline",
+    "stopped": "Backend stopped",
+    "startingLong": "Starting the tracking backend…",
+    "failedTitle": "The tracking backend is not running",
+    "restart": "Restart backend",
+    "lastLog": "Last backend output",
+    "fakeCameras": "Fake cameras"
+  },
+  "common": {
+    "toggleSidebar": "Toggle sidebar",
+    "cancel": "Cancel"
+  },
+  "system": {
+    "title": "System",
+    "version": "Backend {{version}}",
+    "loading": "Loading…",
+    "eventsLive": "live updates on",
+    "eventsOffline": "live updates reconnecting…",
+    "rescan": "Rescan cameras",
+    "noCameras": "No cameras found. Plug in a camera and rescan.",
+    "inUse": "in use",
+    "backendUnavailable": "{{name}} unavailable: {{reason}}"
+  },
+  "settings": {
+    "description": "All parameters of the {{variant}} variant. Changes are collected and applied with Save.",
+    "save": "Save",
+    "saveCount_one": "Save {{count}} change",
+    "saveCount_other": "Save {{count}} changes",
+    "revert": "Revert",
+    "resetDefaults": "Reset to defaults",
+    "resetTitle": "Reset all settings?",
+    "resetBody": "Every setting of this variant goes back to its default value, including camera selection and exclusion zones. Calibration files are not touched.",
+    "resetConfirm": "Reset settings",
+    "resetDone": "Settings reset to defaults",
+    "saved": "Settings saved",
+    "savedRestartHint": "Some changes take effect after restarting the running session.",
+    "invalid": "Some values are invalid",
+    "saveFailed": "Saving failed",
+    "zones_one": "{{count}} zone",
+    "zones_other": "{{count}} zones",
+    "editZones": "Edit zones",
+    "apply": {
+      "live": "live",
+      "liveHint": "Takes effect immediately, also while tracking.",
+      "restart": "restart",
+      "restartHint": "Takes effect when the running session is restarted.",
+      "mixed": "mixed",
+      "mixedHint": ""
+    },
+    "enum": {
+      "midpoint": "Midpoint between cameras",
+      "cam_a": "Camera A",
+      "cam_b": "Camera B",
+      "SMALL": "320×240",
+      "LARGE": "640×480"
+    },
+    "editRig": "Edit rig"
+  },
+  "camera": {
+    "device": "Device",
+    "mode": "Mode",
+    "auto": "Auto",
+    "autoMode": "Auto ({{size}})",
+    "autoFps": "Auto ({{fps}} fps)",
+    "notConnected": "not connected",
+    "searching": "Searching cameras…",
+    "usedByOther": "used by the other camera",
+    "queryingModes": "Querying modes…",
+    "exposure": "Exposure",
+    "gain": "Gain",
+    "restartFields": "device, mode",
+    "liveFields": "exposure, gain",
+    "noImageControls": "This camera does not let you set exposure or gain.",
+    "autoOnly": "Only automatic / on-off",
+    "whiteBalance": "White balance",
+    "whiteBalanceHint": "Off keeps marker colours stable; the image can look tinted"
+  },
+  "cameraView": {
+    "noStream": "No camera image"
+  },
+  "session": {
+    "inUse": "Cameras in use by",
+    "failed": "Failed:",
+    "stop": "Stop",
+    "dismiss": "Dismiss",
+    "startFailed": "Could not start",
+    "conflictTitle": "{{label}} is running",
+    "conflictBody": "Only one tool can use the cameras at a time. Stop {{label}} and continue here?",
+    "conflictReplace": "Stop {{label}} and continue"
+  },
+  "tracking": {
+    "description": "Live head position from both cameras, sent to Unity via UDP.",
+    "start": "Start tracking",
+    "stop": "Stop tracking",
+    "idle": "Tracking is stopped. Start it to see both cameras and the live position.",
+    "adaptiveTitle": "Test: marker colour follows the marker",
+    "adaptiveHint": "After the first find, each frame searches near the last position, with a colour range built around the marker's colour in the previous frame. If that fails, the set colours search the whole image.",
+    "adaptiveMode": {
+      "near": "near",
+      "full": "whole image",
+      "lost": "lost"
+    },
+    "adaptiveKey": {
+      "marker_a_cam_a": "Marker A, camera A",
+      "marker_a_cam_b": "Marker A, camera B",
+      "marker_b_cam_a": "Marker B, camera A",
+      "marker_b_cam_b": "Marker B, camera B"
+    },
+    "camera": "Camera {{role}}",
+    "sending": "Sending",
+    "eyeTwoMarkers": "Eye position (2 markers)",
+    "eyeHeld": "Eye position (held rotation)",
+    "eyeTarget": "Eye position (target assumption)",
+    "markerOnly": "Marker position",
+    "noMarker": "No marker in both cameras",
+    "packets": "packets",
+    "yaw": "Yaw",
+    "detection": "Detected",
+    "processing": "Processing",
+    "fpsA": "FPS A",
+    "fpsB": "FPS B",
+    "outliers": "Outlier",
+    "rejected": "rejected",
+    "mismatch": "mismatch",
+    "noPair": "Marker pair mismatch",
+    "pairError": "Pair error",
+    "pairErrorB": "Marker B: {{value}} px",
+    "markerDistance": "Marker A–B",
+    "markerDistanceExpected": "expected {{value}} cm",
+    "scene": "Room view",
+    "noGeometry": "No calibration - room view unavailable.",
+    "blocked": "Tracking needs these steps first:",
+    "blocker": {
+      "cameras": "Connect the cameras",
+      "calibration": "Calibrate",
+      "marker-colors": "Set the target point"
+    }
+  },
+  "cameras": {
+    "description_dual": "Pick both cameras and tune the image. Changes apply immediately - watch the live view.",
+    "description_single": "Pick the camera and tune the image. Changes apply immediately - watch the live view.",
+    "cameraA": "Camera A",
+    "cameraB": "Camera B",
+    "camera": "Camera",
+    "linkImage": "Same exposure & gain",
+    "linkImageHint": "Only works with two cameras of the same type: exposure and gain are in each camera's own units.",
+    "swap": "Swap A ↔ B",
+    "swapTitle": "Swap camera A and B?",
+    "swapBody": "Exchanges the devices, capture modes, image settings, exclusion zones and the calibration of both cameras. Use this if camera A and B are mixed up - the calibration stays valid.",
+    "swapConfirm": "Swap cameras",
+    "swapped": "Cameras A and B swapped",
+    "sharedWith": "Showing the camera images of the running {{label}} session.",
+    "blocked": "{{label}} ({{variant}}) is using the cameras.",
+    "takeOver": "Stop {{label}} and preview"
+  },
+  "markerColors": {
+    "description": "Click your marker in a camera image to pick its colour, then fine-tune the ranges until only the marker shows up white in the mask.",
+    "marker_a": "Marker A (position)",
+    "marker_b": "Marker B (rotation)",
+    "clickHint": "Click the marker in a camera image (left) to measure its colour.",
+    "markerCount": "Markers on the head",
+    "oneMarker": "One marker",
+    "twoMarkers": "Two markers",
+    "oneHint": "No head rotation: the head is assumed to always face the target point.",
+    "twoHint": "Marker B gives the real head rotation.",
+    "target": "Target point",
+    "targetMeasure": "Measure it",
+    "targetHint": "The point your head faces while tracking (e.g. the screen), in world coordinates. Changes are saved immediately.",
+    "targetMissing": "Required with one marker: enter the point your head faces while tracking (e.g. the screen), in world coordinates. Tracking cannot start without it.",
+    "hue": "Hue",
+    "hueFrom": "From",
+    "hueTo": "To",
+    "hueWheel": "Hue range",
+    "hueHint": "Drag the two handles to set the range, or the coloured arc to turn it. It runs clockwise and may cross 0°.",
+    "mask": "Mask",
+    "minArea": "Min area (px)",
+    "maxArea": "Max area (px)",
+    "found": "found · {{area}} px",
+    "notFound": "not found",
+    "picked": "Marker {{marker}}: colour picked (H/S/V {{hsv}})"
+  },
+  "zones": {
+    "description": "Hide image areas that light up in a marker colour (plants, lamps, posters, windows). Better than narrowing the colour range, which would also cost the real marker.",
+    "hint": "Drag a rectangle to add a zone · right-click a zone to delete it · zones apply to both markers of that camera",
+    "viewRaw": "Camera image",
+    "viewMasks": "Masks after exclusion",
+    "undo": "Undo",
+    "clear": "Clear all"
+  },
+  "calibration": {
+    "description": "Four steps, each can be repeated on its own: lens of camera A, lens of camera B, how both cameras stand to each other, and where the room's origin is.",
+    "steps": {
+      "intrinsic_a": "Lens camera A",
+      "intrinsic_b": "Lens camera B",
+      "stereo": "Camera pair",
+      "world": "World origin",
+      "review": "Review"
+    },
+    "howto": {
+      "intrinsic_a": "Hold the small checkerboard 0.5-2 m in front of camera A and move it around: all image corners, tilted in every direction. Hold it still for a moment at each new position: it is captured automatically then.",
+      "intrinsic_b": "Same as for camera A: move the small checkerboard in front of camera B, covering the whole image and tilting it.",
+      "stereo": "Hold the large checkerboard so that BOTH cameras see it at the same time, at different places across the tracking area. Hold it still for a moment at each place: it is captured automatically when both cameras see it."
+    },
+    "boardTitle": "Checkerboard",
+    "boardCols": "Corners across",
+    "boardRows": "Corners down",
+    "boardSquare": "Square size (cm)",
+    "boardHint": "Count the inner corners where four squares meet, not the squares. Measure one square with a ruler.",
+    "boardLocked": "Locked: all captures must use one board. Reset or Clear all unlocks it.",
+    "boardSameCount": "Use different numbers across and down, otherwise the board looks the same when rotated.",
+    "boardSymmetric": "Both numbers are odd (or both even): the board looks the same turned upside down, so the cameras may count its corners from opposite ends. The computation corrects that; a board with one even and one odd number is more reliable.",
+    "boardReset": "Reset",
+    "boardResetHint": "Back to the default board and discard all captures",
+    "captures": "Captures",
+    "coverage": "Image coverage {{role}}",
+    "autoCapture": "Capture automatically",
+    "autoState": {
+      "noBoard": "Waiting for the board",
+      "moving": "Hold the board still…",
+      "same_pose": "Already captured - move or tilt the board to a new pose",
+      "ready": "Capturing"
+    },
+    "worstCaptures": "Largest errors per capture",
+    "removeWorst": "Remove worst",
+    "removeWorstHint": "Remove the capture with the largest error and compute again",
+    "removeCapture": "Remove this capture and compute again",
+    "reordered_one": "In {{count}} capture camera B counted the board corners from the other end - corrected.",
+    "reordered_other": "In {{count}} captures camera B counted the board corners from the other end - corrected.",
+    "capture": "Capture",
+    "compute": "Compute calibration",
+    "rms": "Reprojection error",
+    "focal": "Focal length",
+    "baseline": "Distance A-B",
+    "quality": {
+      "good": "good",
+      "ok": "ok",
+      "poor": "poor"
+    },
+    "qualityHint": {
+      "good": "Excellent - apply it.",
+      "ok": "Usable. More varied captures (corners, tilt) usually improve it.",
+      "poor": "Too inaccurate - clear and capture again, holding the board still and covering more of the image."
+    },
+    "apply": "Apply",
+    "applied": "Calibration saved (previous version kept as backup)",
+    "boardFound": "board detected",
+    "noBoard": "no board",
+    "blocked": "{{label}} is using the cameras.",
+    "takeOver": "Stop {{label}} and calibrate",
+    "stereoOtherCameras": "The camera pair was calibrated with other cameras than the ones selected now. Recalibrate it or load a matching one from another setup.",
+    "autoLoaded": "Already existing intrinsics for this camera selected automatically (from setup '{{setup}}'). Recalibrate here or pick other ones with 'Load from another setup'.",
+    "otherSetupHas": "Setup '{{setup}}' has intrinsics for this camera.",
+    "otherSetupHasUnstable": "Setup '{{setup}}' has intrinsics for a camera at the same index - it cannot be identified uniquely, so they were not loaded automatically.",
+    "useThem": "Use them"
+  },
+  "world": {
+    "intro": "Define where (0,0,0) is and how the axes point. The cameras themselves need nothing else; own axes come from straight edges in the room, without a checkerboard.",
+    "modeCamA": "Camera A",
+    "modeCamB": "Camera B",
+    "modeClick": "Click point",
+    "modeEnter": "Enter",
+    "cameraHint": "(0,0,0) lies in camera {{camera}} and the axes are that camera's own: X right, Y up, Z in its viewing direction.",
+    "saved": "Currently saved: {{origin}}",
+    "savedDefault": "default origin from Settings",
+    "savedOrigin": {
+      "cam_a": "camera A",
+      "cam_b": "camera B",
+      "other": "own coordinate system"
+    },
+    "axesTitle": "Axes",
+    "thirdAxis": "The third axis is derived automatically.",
+    "edge": "Click an edge",
+    "cameraAxis": "Camera A axis",
+    "cameraAxisHint": "Uses camera A's own axis exactly (straightened against the other axis).",
+    "edgePending": "Click a straight edge running along this axis.",
+    "edgeClicking": "Click in the camera images…",
+    "edgeOk": "Edge {{length}} cm, plane angle {{plane}}°",
+    "clickEdge": "Click edge",
+    "redo": "Redo",
+    "clickA": "{{axis}} axis - camera A, point {{n}}: {{where}} (order sets the direction)",
+    "clickB": "{{axis}} axis - camera B, point {{n}}: anywhere on the SAME edge",
+    "originTitle": "Origin (0,0,0)",
+    "originA": "Origin - click the point in camera A",
+    "originB": "Origin - click the SAME point in camera B",
+    "originPending": "Click a distinct feature (corner, mark) in both cameras.",
+    "originSet": "Origin point set",
+    "clickPoint": "Click point",
+    "manualHint": "Position of the origin relative to camera A, in the new axes (cm).",
+    "previewTitle": "Check",
+    "cameraAPos": "Camera A at",
+    "cameraBPos": "Camera B at",
+    "heightDiff": "Height difference B-A",
+    "axisAngle": "Measured axis angle",
+    "cameraTilt": "Camera A tilt",
+    "measureHint": "Measure roughly in the room - if the camera height difference does not match, an axis was clicked wrongly.",
+    "needsStereo": "The world origin needs the camera pair calibration (step 3) first."
+  },
+  "review": {
+    "worldSet": "set",
+    "worldDefault": "default origin",
+    "restore": "Restore previous calibration",
+    "restored": "Previous calibration restored",
+    "pair": "Camera pair: B seen from A, in A's axes",
+    "aToOrigin": "Camera A to the origin",
+    "bToOrigin": "Camera B to the origin",
+    "yaw": "Yaw",
+    "pitch": "Pitch",
+    "roll": "Roll",
+    "measureHint": "Measure in the room: if a value does not match, repeat that step."
+  },
+  "head": {
+    "description": "Measures where marker B and your eyes sit relative to marker A - needed for head rotation and the eye position that is sent to Unity.",
+    "panelTitle": "Measure automatically",
+    "step1": "Put on the headband with both markers. Stand in the tracking area and look straight at camera A, head upright.",
+    "step2": "Press Start - after a 3 s countdown three captures are taken automatically while both markers are visible in both cameras.",
+    "step3": "Then click the point between your eyes in both still images of every capture. Hold the mouse button to zoom in, move to fine-tune, release to set the point.",
+    "descriptionOne": "Measures where your eyes sit relative to the marker - needed for the eye position that is sent to Unity.",
+    "step1One": "Put on the headband with the marker. Stand in the tracking area and look straight at camera A, head upright.",
+    "step2One": "Press Start - after a 3 s countdown three captures are taken automatically while the marker is visible in both cameras.",
+    "start": "Start",
+    "getReady": "Look at camera A…",
+    "capturing": "Keep looking at camera A…",
+    "markerB": "Marker B offset",
+    "eye": "Eye offset",
+    "current": "current",
+    "spread": "The captures differ by up to {{cm}} cm - keep still and facing camera A, then restart.",
+    "axesHint": "x your right · y up · z forward, in cm, relative to marker A",
+    "applyBoth": "Apply both offsets",
+    "applyMarkerB": "Apply marker B offset",
+    "applyEye": "Apply eye offset",
+    "applied": "Positions saved",
+    "restart": "Measure again",
+    "clickEye": "Capture {{n}} of {{count}}: click the point between the eyes in camera A and camera B.",
+    "allClicked": "All captures done - check the values and apply.",
+    "capture": "Capture {{n}}",
+    "skip": "Skip",
+    "skipped": "skipped",
+    "stopsTracking": "Starting the measurement stops tracking.",
+    "legendA": "Marker A",
+    "legendB": "Marker B",
+    "legendTracked": "Tracked point",
+    "coordinates": "Head coordinates, marker A is the origin: X towards your right (left in the image of camera A, so the front view shows you as the camera does), Y up, Z in your gaze direction.",
+    "positionsSaved": "Saved values. Drag the points or type to correct them; changes are saved immediately.",
+    "positionsMeasured": "Values of this measurement, not applied yet. A point without a measured value shows its saved value.",
+    "outsideViews": "A point is more than {{cm}} cm from marker A and therefore outside the views. That is unusual for markers on a head - check the values or measure again.",
+    "noPresets": "No presets yet.",
+    "previewHint": "Dashed: gaze direction. Drag to rotate."
+  },
+  "errors": {
+    "pageCrashed": "This page ran into an error. The rest of the app keeps working.",
+    "retry": "Try again"
+  },
+  "measure": {
+    "description": "Click the same physical point in both cameras to get its 3D position - to check the calibration with a tape measure, or to set the target point.",
+    "hintStart": "Click a distinct point (corner, mark) in camera A or B. Hold the mouse button to zoom in, move to fine-tune, release to set the point.",
+    "hintA": "Now click the SAME point in camera A.",
+    "hintB": "Now click the SAME point in camera B.",
+    "points": "Measured points (X / Y / Z cm)",
+    "empty": "No points yet.",
+    "copy": "Copy coordinates",
+    "useAsTarget": "Use as target point (head faces this point)",
+    "targetSet": "Target point set to {{xyz}}",
+    "depths": "{{a}} cm from A, {{b}} cm from B",
+    "distance": "{{cm}} cm to the previous point",
+    "needsCalibration": "Measuring needs the camera pair calibration (Calibration, step 3).",
+    "failed": "Measuring failed"
+  },
+  "benchmark": {
+    "description": "Measures the frame rate in several stages - each camera alone, both together, with marker detection and with full tracking - to find out what limits the speed.",
+    "start": "Run benchmark",
+    "stop": "Stop",
+    "results": "Results",
+    "idle": "Not run yet. The cameras are busy for a few seconds per stage.",
+    "requested": "requested {{fps}} fps",
+    "work": "{{ms}} ms processing",
+    "frame": "{{ms}} ms / frame (p95 {{p95}})",
+    "pairOffset": "A–B {{ms}} ms apart",
+    "stages": {
+      "camera_a": "Camera A alone",
+      "camera_b": "Camera B alone",
+      "both": "Both cameras",
+      "both_detection": "Both + detection",
+      "full_tracking": "Full tracking",
+      "camera": "Camera",
+      "camera_detection": "Camera + LED detection",
+      "full_tracking_single": "Full tracking"
+    },
+    "insightUsb": "Both cameras together reach only {{both}} fps vs. {{single}} fps alone - they probably share USB bandwidth. Connect them to different USB controllers (e.g. front/back ports).",
+    "insightCamera": "{{stage}} reaches only {{fps}} of {{req}} fps - the camera cannot deliver the requested rate in this mode (try a lower resolution or fps).",
+    "insightCpu": "Processing takes {{ms}} ms per frame but only {{budget}} ms are available - the computer limits the frame rate.",
+    "insightOk": "Everything reaches the requested frame rate.",
+    "descriptionSingle": "Measures the frame rate in several stages - camera alone, with LED detection and with full tracking - to find out what limits the speed."
+  },
+  "dataset": {
+    "description": "Training data for a future model that finds the head without markers: the marker pipeline labels the eye position automatically, the markers are removed from the saved images.",
+    "collect": "Collect",
+    "inspect": "Inspect",
+    "notRunning": "Not running",
+    "modePreview": "Preview",
+    "modeRecord": "Record",
+    "previewHint": "Shows exactly what would be saved (markers removed) - nothing is written. Use it to check detection and marker removal.",
+    "recordHint": "Saves an example pair about every 0.2 s while both markers are visible in both cameras. Move through many positions, distances and head turns. The first and last few frames of every detection streak are discarded.",
+    "startPreview": "Start preview",
+    "startRecord": "Start recording",
+    "stop": "Stop",
+    "previewBadge": "preview",
+    "labelState": "Label (both markers in both cameras)",
+    "valid": "valid",
+    "invalid": "waiting",
+    "savedNow": "Saved now",
+    "pending": "Pending",
+    "totals": "Dataset: {{total}} examples from {{sessions}} sessions, {{mb}} MB",
+    "allCams": "Both cameras",
+    "randomOn": "Random order",
+    "randomOff": "In order",
+    "empty": "No examples yet.",
+    "raw": "Original",
+    "processed": "Training image (markers removed)",
+    "depth": "{{cm}} cm away",
+    "area": "marker {{px}} px",
+    "keysHint": "← → to browse",
+    "delete": "Delete example",
+    "deleted": "Example deleted"
+  },
+  "singleTracking": {
+    "description": "Live head position from the three IR LEDs, sent to Unity via UDP.",
+    "idle": "Tracking is stopped. Start it to see the camera and the live position.",
+    "camera": "IR camera",
+    "headPosition": "Tracked point",
+    "noLeds": "Fewer than 3 LEDs visible",
+    "leds": "LEDs",
+    "pitch": "Pitch",
+    "roll": "Roll",
+    "fit": "Fit error",
+    "fitHint": "LED image vs. rig geometry"
+  },
+  "singleCalib": {
+    "description": "Measure the rig at two known distances (gives the camera's focal length). Nothing is saved until you apply.",
+    "steps": {
+      "station1": "Station 1",
+      "station2": "Station 2",
+      "result": "Result"
+    },
+    "hint": {
+      "station1": "Hold the rig facing the camera at a measured distance - from the lens to the rig origin. Enter the distance and press Measure; hold still for a second.",
+      "station2": "Move the rig to a second, clearly different distance (at least 30 cm from station 1) and measure again."
+    },
+    "distance": "Distance to the camera",
+    "measure": "Measure",
+    "remeasure": "Measure again",
+    "collecting": "Collecting {{n}} / {{total}} samples…",
+    "waitingLeds": "Waiting for all three LEDs…",
+    "ledsFound": "{{n}} LEDs",
+    "deviation": "Deviation",
+    "focal": "Focal length",
+    "deviationWarning": "The two stations disagree by more than 8 % - check the measured distances and repeat a station.",
+    "needStations": "Measure both stations first.",
+    "apply": "Apply calibration ({{res}})",
+    "applied": "Calibration saved for {{camera}}",
+    "stored": "Saved for this camera",
+    "blocked": "The cameras are in use by {{label}}.",
+    "takeOver": "Stop it and calibrate",
+    "originLink": "Where is the rig origin? (Rig page)",
+    "optional": "This camera is already known - measure the stations only to recalibrate it.",
+    "focalAt": "Focal length {{f}} px (at {{cm}} cm)",
+    "fromLibrary": "from the camera library",
+    "known": "Known camera {{camera}}: focal length {{f}} px ({{method}}, {{date}}). Nothing to measure unless you want to recalibrate it.",
+    "knownFrom": "Already existing intrinsics for this camera selected automatically (from setup '{{setup}}', focal length {{f}} px). Nothing to measure unless you want to recalibrate it."
+  },
+  "logAnalysis": {
+    "description": "Looks through a position log for stutter: camera frame gaps, tracking gaps and rejected outliers. Every tracking run with 'Log positions' (settings) writes its own log; the last 30 are kept.",
+    "reload": "Reload",
+    "latest": "Newest log",
+    "otherFile": "Other file",
+    "pathPlaceholder": "Other CSV file (full path)",
+    "open": "Analyse",
+    "empty": "The log file has no rows yet.",
+    "otherVariant": "This log was written by the {{variant}} variant.",
+    "frames": "Frames",
+    "duration": "Duration",
+    "median": "Median interval",
+    "frameGaps": "Frame gaps",
+    "trackingGaps": "Tracking gaps",
+    "longest": "longest {{n}} frames",
+    "rejected": "Rejected",
+    "timeline": "Timeline",
+    "legendInterval": "Frame interval (scale up to {{max}} ms)",
+    "legendThreshold": "2× median",
+    "legendLost": "Tracking lost",
+    "frameGapsTitle": "Frame gaps",
+    "frameGapsHint": "Interval > 2× median and > 10 ms - the camera, USB or driver stalled.",
+    "trackingGapsTitle": "Tracking gaps",
+    "trackingGapsHint": "Consecutive frames with fewer than 3 LEDs.",
+    "missingAB": "Consecutive frames without both markers - missing in A: {{a}}, in B: {{b}} frames.",
+    "extraTitle": "Stray light",
+    "extraHint": "Frames with more than 3 bright blobs (reflections, other IR sources) - row: count · areas.",
+    "row": "row {{n}}",
+    "rows": "rows {{a}}–{{b}}",
+    "nFrames_one": "{{count}} frame",
+    "nFrames_other": "{{count}} frames",
+    "more": "… and {{n}} more",
+    "noneFound": "None found."
+  },
+  "udp": {
+    "description": "Listens on the UDP port and shows the packets as the receiver would get them.",
+    "ip": "Listen on IP",
+    "port": "Port",
+    "start": "Start listening",
+    "stop": "Stop",
+    "waiting": "Listening on {{addr}} - no packets yet",
+    "receiving": "Receiving",
+    "stopped": "Not listening",
+    "portHint": "Only one program can listen on a port: close Unity first, or temporarily set another UDP port in the settings while testing. Tracking must be running to see packets.",
+    "rate": "Rate",
+    "latency": "Latency",
+    "latencyHint": "capture → received",
+    "packets": "Packets",
+    "invalid": "Invalid",
+    "invalidHint": "not 48 bytes",
+    "source": "Sender",
+    "history": "Last {{s}} seconds (around the mean)"
+  },
+  "setups": {
+    "label": "Setup",
+    "none": "none",
+    "switchHint": "All changes are saved in the active setup",
+    "newItem": "New setup…",
+    "manageItem": "Manage setups…",
+    "explain": {
+      "dual": "A setup holds everything of one camera arrangement: cameras, calibration, marker colours, zones, head offsets and tracking settings. All changes are saved in the active setup.",
+      "single": "A setup holds everything of one arrangement: camera, rig, calibration and tracking settings. All changes are saved in the active setup."
+    },
+    "firstTitle": "Create your first setup",
+    "chooseTitle": "Choose a setup",
+    "existing": "Existing setups",
+    "createTitle": "Create new setup",
+    "name": "Name",
+    "namePlaceholder": "e.g. Living room",
+    "startFrom": "Start with",
+    "startEmpty": "Default values",
+    "copyOf": "Copy of {{name}}",
+    "startHint": "Parts of other setups can also be loaded later with 'Load from another setup'.",
+    "create": "Create setup",
+    "manageTitle": "Setups",
+    "active": "active",
+    "updated": "Last change {{date}}",
+    "rename": "Rename",
+    "delete": "Delete",
+    "confirmDelete": "Really delete?",
+    "activate": "Activate",
+    "loadFrom": "Load from another setup",
+    "loadFromHint": "Copy parts of another setup into the active one. Everything else stays as it is.",
+    "noOthers": "No other setup contains this yet",
+    "source": "From setup",
+    "what": "What to load",
+    "notInSource": "not in this setup",
+    "loadSelected_one": "Load {{count}} part",
+    "loadSelected_other": "Load {{count}} parts",
+    "loaded": "Loaded from {{name}}",
+    "sections": {
+      "cameras": "Cameras and image settings",
+      "intrinsics_a": "Lens camera A (intrinsics)",
+      "intrinsics_b": "Lens camera B (intrinsics)",
+      "stereo": "Camera pair (extrinsics)",
+      "world": "World origin",
+      "marker-colors": "Marker colours",
+      "exclusion-zones": "Exclusion zones",
+      "head-geometry": "Head geometry and target",
+      "rig": "Rig geometry",
+      "intrinsics": "Camera intrinsics (focal length)",
+      "detection": "LED detection",
+      "other": "Other settings (smoothing, outliers, UDP, ...)",
+      "screens": "Screens and Unity link"
+    }
+  },
+  "library": {
+    "title": "Known cameras",
+    "description": "Cameras that some setup already has intrinsics for. Selecting such a camera loads them automatically - PS3 Eyes are recognised by their USB port, so keep each camera in the same port.",
+    "empty": "No camera calibrated yet.",
+    "method": {
+      "chessboard": "chessboard",
+      "rig_distance": "rig distance"
+    },
+    "rms": "RMS {{rms}} px",
+    "notUnique": "only by index - not loaded automatically",
+    "inSetup": "{{variant}} · {{setup}}"
+  },
+  "rig": {
+    "description": "Place the three IR LEDs of your rig - any arrangement works, as long as they are not on one line. Drag the points or type the values (cm). Changes are saved and used immediately.",
+    "coordinates": "Coordinates as the camera sees the rig when you look straight into it: X to the right (in the camera image), Y up, Z towards the camera. The origin (white cross) is up to you - the calibration distances are measured from the lens to it.",
+    "collinear": "The LEDs lie (almost) on one line - the head pose cannot be determined. Spread them out.",
+    "flatHint": "All LEDs lie in a plane facing the camera. Then two head poses look almost alike in the image and tracking can flip between them. Moving one LED 3-8 cm forward or backward (Z) makes the pose unambiguous.",
+    "views": {
+      "front": "Front (camera view)",
+      "side": "Side",
+      "top": "Top"
+    },
+    "cameraThisWay": "camera",
+    "positions": "Positions",
+    "led": "LED {{n}}",
+    "trackedPoint": "Tracked point",
+    "trackedHint": "The tracked point is what gets sent - usually the point between your eyes. With the default (0, 0, 0) it is the rig origin. X = 0 / Y = 0 of the tracking is this point on the camera axis.",
+    "presets": "Presets",
+    "preset": {
+      "classic": "Ear rig",
+      "forward": "Ear rig, top LED forward",
+      "cap": "Cap"
+    }
+  },
+  "help": {
+    "open": "How does this work?",
+    "show": "Show me how",
+    "subtitle": "Demo with simulated cameras - what you will see and what to do.",
+    "dual-cameras": {
+      "title": "Cameras",
+      "steps": [
+        "Pick camera A and B. Resolution and frame rate follow the camera automatically (Auto).",
+        "Lower the exposure until the background is dark and the markers clearly stand out.",
+        "Keep auto exposure/gain off - automatic regulation makes detection unstable.",
+        "If the views are mixed up, use Swap A <-> B (calibration and zones move along)."
+      ],
+      "tip": "Sliders only appear for what the camera can actually adjust."
+    },
+    "dual-calibration-intrinsic_a": {
+      "title": "Lens camera A",
+      "steps": [
+        "Take the small checkerboard. It must be flat and stiff. Enter its inner corners and square size on the page before the first capture.",
+        "Hold it 0.5-2 m in front of camera A so that the whole board is visible. The page then shows 'board detected' and marks the corners.",
+        "Move it into all image corners and tilt it in every direction, holding it still for a moment at each position. Captures happen automatically and the covered area fills up.",
+        "When enough captures are collected, press Compute calibration. Below about 0.5 px is good. A capture with a much larger error than the rest can be removed (it is computed again), then press Apply."
+      ],
+      "tip": "A camera that already has intrinsics in another setup is loaded automatically or offered at the top, so you can skip this step."
+    },
+    "dual-calibration-intrinsic_b": {
+      "title": "Lens camera B",
+      "steps": [
+        "Use the same small checkerboard, now in front of camera B. Only camera B is shown and used in this step.",
+        "Move it slowly into all image corners and tilt it in every direction, with the whole board visible.",
+        "When enough captures are collected, press Compute calibration. Below about 0.5 px is good; then press Apply."
+      ],
+      "tip": "Hold the board still for a moment at each position - motion blur makes the result worse."
+    },
+    "dual-calibration-stereo": {
+      "title": "Camera pair",
+      "steps": [
+        "Use the large checkerboard and enter its inner corners and square size before the first capture. Stand where you will track later.",
+        "Hold it so that BOTH cameras see the whole board at the same time. A capture only happens while both show 'board detected'.",
+        "Move around the tracking area and capture it at different places, distances and tilts.",
+        "Press Compute calibration. Check the error and compare Distance A-B with a tape measure. If both are right, press Apply."
+      ],
+      "tip": "If a camera is moved later, this step must be repeated. The lens steps stay valid."
+    },
+    "dual-calibration-world": {
+      "title": "World origin",
+      "steps": [
+        "Choose at the top. Camera A is the default: (0,0,0) lies in camera A, with its axes. Camera B does the same with camera B. For both, just press Apply at the bottom.",
+        "Click point and Enter use your own axes. Under Axes, choose the two axes you have good edges for. The third axis is derived. The demo uses Y & Z.",
+        "Press Click edge. In camera A click two points on a long straight edge; the order sets the direction (for example bottom, then top).",
+        "In camera B click any two points on the SAME edge. They do not have to be the same points. Repeat for the second axis.",
+        "Origin with Click point: click one distinct point in camera A and the SAME point in camera B. With Enter: type its position relative to camera A instead.",
+        "Check the camera positions and the height difference, then press Apply at the bottom."
+      ],
+      "tip": "Use vertical edges or edges running away from the cameras. An edge parallel to the line between the cameras, or at camera height, cannot be used - the page then shows an error."
+    },
+    "dual-calibration-review": {
+      "title": "Review",
+      "steps": [
+        "Check that all steps have a green tick.",
+        "Camera pair shows camera B seen from camera A: X, Y and Z in cm and yaw, pitch and roll in degrees. Measure the offsets in the room and compare them.",
+        "With your own origin, the same values appear for each camera relative to that origin. Compare them too.",
+        "If something does not match, click that step above and repeat it, or use Restore previous calibration."
+      ],
+      "tip": "Every applied calibration keeps the previous version as a backup."
+    },
+    "dual-marker-colors": {
+      "title": "Marker colours",
+      "steps": [
+        "Click the marker in the camera image - a colour range is suggested.",
+        "Switch to the mask view: only the marker should be white.",
+        "Fine-tune H/S/V with the sliders if other things show up.",
+        "Repeat for marker B if you use two markers."
+      ]
+    },
+    "dual-exclusion-zones": {
+      "title": "Exclusion zones",
+      "steps": [
+        "Look for things that are detected although they are not the marker (lamps, posters, reflections).",
+        "Drag a rectangle over each of them in the camera image.",
+        "Right-click a rectangle to delete it.",
+        "Check the 'mask after exclusion' view - only the marker should remain."
+      ]
+    },
+    "dual-head-geometry": {
+      "title": "Head & Markers",
+      "steps": [
+        "Wear the markers as during tracking and look straight at camera A.",
+        "After the countdown three images are captured.",
+        "In each image click the point between your eyes - first in camera A, then in camera B.",
+        "Apply: the offset marker -> eyes is used for the eye position.",
+        "The views below show both markers and the tracked point as they sit on the head. Check that they look plausible; you can drag or type corrections."
+      ]
+    },
+    "dual-tracking": {
+      "title": "Tracking",
+      "steps": [
+        "Start tracking - both cameras must see the marker.",
+        "The tiles show the position that is sent via UDP and how reliable the detection is.",
+        "The room view shows cameras, the area both see, the markers and the head."
+      ]
+    },
+    "dual-measure": {
+      "title": "Measure point",
+      "steps": [
+        "Click a point in camera A.",
+        "Click the same physical point in camera B.",
+        "Its 3D position appears - compare distances with a tape measure to check the calibration."
+      ]
+    },
+    "dual-benchmark": {
+      "title": "Benchmark",
+      "steps": [
+        "Run it - each stage takes a few seconds.",
+        "If both cameras together are much slower than each alone, they share USB bandwidth: use different USB controllers.",
+        "If processing takes longer than a frame, the computer is the limit."
+      ]
+    },
+    "dual-dataset": {
+      "title": "Dataset",
+      "steps": [
+        "Collect: track normally - images with good detections are saved automatically.",
+        "Inspect: browse the saved examples and delete bad ones."
+      ]
+    },
+    "dual-log-analysis": {
+      "title": "Log analysis",
+      "steps": [
+        "Enable 'Log positions' in the settings and track for a while.",
+        "Open this page: frame gaps, tracking gaps and outliers are listed with their rows.",
+        "Many frame gaps = camera/USB stalls; many tracking gaps = detection problems."
+      ]
+    },
+    "dual-udp-monitor": {
+      "title": "UDP monitor",
+      "steps": [
+        "Close the receiving program (Unity) - only one program can use the port.",
+        "Start listening, then start tracking.",
+        "The packets appear as they would arrive at the receiver, with rate and latency."
+      ]
+    },
+    "single-cameras": {
+      "title": "Camera",
+      "steps": [
+        "Pick the IR camera.",
+        "Lower the exposure until only the three LEDs stay bright.",
+        "Raise the brightness threshold (Settings) if reflections are detected as LEDs."
+      ]
+    },
+    "single-rig": {
+      "title": "Rig",
+      "steps": [
+        "Enter where the three LEDs sit on your rig (cm) - drag them or type the values.",
+        "Mark the tracked point, e.g. between your eyes.",
+        "In the camera image the LEDs then appear with the same numbers and colours."
+      ],
+      "tip": "Moving one LED a few cm forward or back (Z) makes the head pose unambiguous."
+    },
+    "single-calibration-station1": {
+      "title": "Station 1",
+      "steps": [
+        "Hold the rig facing the camera, with all three LEDs visible.",
+        "Measure the distance from the lens to the rig origin with a tape measure and enter it.",
+        "Press Measure and hold still until all samples are collected."
+      ],
+      "tip": "A camera that is already known does not need these measurements."
+    },
+    "single-calibration-station2": {
+      "title": "Station 2",
+      "steps": [
+        "Move the rig to a clearly different distance, at least 30 cm from station 1, still facing the camera.",
+        "Measure the distance again and enter it.",
+        "Press Measure and hold still until all samples are collected."
+      ]
+    },
+    "single-calibration-result": {
+      "title": "Result",
+      "steps": [
+        "Compare the focal lengths of both stations. The deviation should stay below 8 %.",
+        "If it is larger, check the measured distances and repeat a station.",
+        "Press Apply. Nothing is saved before that."
+      ]
+    },
+    "single-tracking": {
+      "title": "Tracking",
+      "steps": [
+        "Start tracking - all three LEDs must be visible.",
+        "The numbers show which LED is which; the cross is the tracked point.",
+        "X/Y/Z of the tracked point are sent via UDP; X = 0 / Y = 0 is that point on the camera axis. Yaw/pitch/roll show the head orientation."
+      ]
+    },
+    "single-benchmark": {
+      "title": "Benchmark",
+      "steps": [
+        "Run it - camera alone, with LED detection and with full tracking.",
+        "If the camera alone does not reach the requested rate, lower resolution or frame rate."
+      ]
+    },
+    "single-log-analysis": {
+      "title": "Log analysis",
+      "steps": [
+        "Enable 'Log positions' in the settings and track for a while.",
+        "Frame gaps = camera stalls, tracking gaps = LEDs lost, stray light = more than 3 bright spots."
+      ]
+    },
+    "single-udp-monitor": {
+      "title": "UDP monitor",
+      "steps": [
+        "Close the receiving program - only one program can use the port.",
+        "Start listening, then start tracking, and watch the packets arrive."
+      ]
+    },
+    "dual-screens": {
+      "title": "Screens & Unity",
+      "steps": [
+        "Measure screen corners: start tracking, hold marker A still at a corner of the visible image area and click Capture - or switch to Click and click the corner in camera A, then in B.",
+        "Add a screen per monitor (diagonal, aspect ratio, Unity display) and assign the points to its corners as you see it from your seat. 3 corners place it exactly; 2 (a diagonal, or the top or bottom edge) are enough for an upright screen.",
+        "Or attach a screen instead: which of its edges meets which edge of another screen, and the angle between them on your side (180 = flat, 90 = right angle towards you).",
+        "Check the 3D view (dashed line = image side). Fix bezel gaps, offsets or a tilt with the fine adjustment, in the screen's own axes.",
+        "Choose your Unity project and scene and click Set up scene: the head-tracking rig is added to that scene, your own content stays. Press Play - the scene follows your head."
+      ]
+    },
+    "single-screens": {
+      "title": "Screens & Unity",
+      "steps": [
+        "Measure screen corners: start tracking, hold the rig's tracked point still at a corner of the visible image area and click Capture.",
+        "Add a screen per monitor (diagonal, aspect ratio, Unity display) and assign the points to its corners as you see it from your seat. 3 corners place it exactly; 2 (a diagonal, or the top or bottom edge) are enough for an upright screen.",
+        "Or attach a screen instead: which of its edges meets which edge of another screen, and the angle between them on your side (180 = flat, 90 = right angle towards you).",
+        "Check the 3D view (dashed line = image side). Fix bezel gaps, offsets or a tilt with the fine adjustment, in the screen's own axes.",
+        "Choose your Unity project and scene and click Set up scene: the head-tracking rig is added to that scene, your own content stays. Press Play - the scene follows your head."
+      ]
+    }
+  },
+  "overview": {
+    "description": {
+      "dual": "Set up the two-camera tracking step by step - the checklist shows what is done and what comes next.",
+      "single": "Set up the IR-LED tracking step by step - the checklist shows what is done and what comes next."
+    },
+    "nextStep": "Next step",
+    "open": "Open {{page}}",
+    "ready": "Ready to track",
+    "readyAll": "Everything is set up.",
+    "readyButOpen": "Tracking works now. Recommended next: {{page}}.",
+    "toTracking": "Go to tracking",
+    "checklist": "Setup checklist",
+    "progress": "{{done}} / {{total}} done",
+    "optional": "optional",
+    "markDone": "Mark done",
+    "markDoneHint": "The defaults already fit - nothing to change here",
+    "go": "Open",
+    "parts": {
+      "camera_a": "Camera A",
+      "camera_b": "Camera B",
+      "camera_0": "Camera",
+      "intrinsic_a": "Lens A",
+      "intrinsic_b": "Lens B",
+      "stereo": "Camera pair",
+      "world": "World origin",
+      "focal": "Focal length"
+    },
+    "detail": {
+      "notConnected": "Not connected: {{cameras}}",
+      "needsTarget": "One marker needs a target point - enter it here before tracking.",
+      "otherCameras": "The stereo calibration belongs to other cameras - recalibrate or load a matching one.",
+      "todo": {
+        "calibration": "Lens, camera pair and world origin - the wizard guides you.",
+        "marker-colors": "Tune the colour of your marker(s) - or mark done if the defaults already work.",
+        "exclusion-zones": "Only needed if something in the room looks like a marker.",
+        "head-geometry": "Measure where your eyes are relative to the markers.",
+        "rig": "Enter where the LEDs sit on your rig - or mark done if the default rig matches."
+      }
+    }
+  },
+  "screens": {
+    "description": "Measure the corners of your monitors, enter their size and fine-tune them - the app sets up the head-tracking scene in your Unity project. Any number and arrangement of screens.",
+    "legend": "Violet: screens (dashed line = side the image is on), orange: measured points, green: head. Drag to rotate, right-drag to pan, scroll to zoom.",
+    "saveFailed": "Could not save the screen layout",
+    "points": "Measured points",
+    "captureTitle": "Measure points",
+    "captureHint": "Hold marker A still at a screen corner (on the visible image area) and click Capture - the position is averaged over 1.5 s.",
+    "sourceMarker": "Marker A",
+    "startTracking": "Start tracking",
+    "capture": "Capture point",
+    "capturing": "Hold still…",
+    "notDetected": "not detected",
+    "captureFailed": "Nothing was detected while capturing - is the marker visible to both cameras?",
+    "captureShaky": "The point moved {{cm}} cm while capturing - capture it again for more precision.",
+    "lastSpread": "Last capture: held still to ±{{cm}} cm",
+    "noPoints": "No points yet. Capture them with the tracker, or add them by hand (e.g. from the measure tool).",
+    "pointName": "Name, e.g. Monitor 1 top left",
+    "deletePoint": "Delete point",
+    "deletePointUsed": "Delete point (used by {{screens}})",
+    "usedBy": "Corner of {{screens}}",
+    "addPoint": "Add point",
+    "screens": "Screens ({{placed}} of {{total}} placed)",
+    "noScreens": "No screens yet. Add one per monitor.",
+    "addScreen": "Add screen",
+    "loadFailed": "The screen layout of this setup could not be loaded: {{error}}",
+    "deleteScreen": "Delete screen",
+    "notPlaced": "not placed",
+    "method": {
+      "fit": "fitted",
+      "attach": "attached",
+      "upright": "upright"
+    },
+    "diagonal": "Diagonal (inch)",
+    "aspect": "Aspect ratio",
+    "portrait": "portrait",
+    "display": "Unity display",
+    "displayN": "Display {{n}}",
+    "size": "Visible area {{w}} × {{h}} cm",
+    "residual": "measured corners deviate {{cm}} cm",
+    "corners": "Corners - as you see the screen from your seat",
+    "corner": {
+      "tl": "Top left",
+      "tr": "Top right",
+      "bl": "Bottom left",
+      "br": "Bottom right"
+    },
+    "cornersFit": "3+ corners: the screen of the given size is fitted to them - placed anywhere in the room.",
+    "cornersNeeded": "Assign at least 2 measured points (better 3), or attach the screen to another one.",
+    "cornersUpright": "2 corners (diagonal, top or bottom edge): the screen is assumed upright - not rolled, not tilted. A third corner measures it exactly; a side edge alone is not enough.",
+    "uprightLike": "Stands like {{screens}} (measured from 3+ corners).",
+    "uprightAxes": "Stands vertical in the tracking axes - if the camera at the origin is tilted, so is this screen. Measure another screen with 3 corners (this one then stands like it) or correct it with pitch/roll.",
+    "placement": "Placement",
+    "placeCorners": "Measured corners",
+    "placeAttach": "Attached",
+    "attachNoTarget": "Every other screen hangs on this one - it can only be placed by measured corners.",
+    "attachNoOther": "Add a second screen first - this one can then be attached to it.",
+    "attachTo": "Attached to screen",
+    "attachEdge": "Edge of this screen",
+    "attachToEdge": "Edge of {{name}}",
+    "attachAngle": "Angle (°)",
+    "attachHint": "Edges as you see the screens from your seat; the screens meet at the middle of both edges. Angle between both screens on your side: 180 = flat, 90 = right angle towards you, 270 = corner pointing at you (around a box).",
+    "edge": {
+      "left": "Left",
+      "right": "Right",
+      "top": "Top",
+      "bottom": "Bottom"
+    },
+    "adjust": "Fine adjustment",
+    "offsetRight": "→ cm",
+    "offsetUp": "↑ cm",
+    "offsetToward": "towards you cm",
+    "yaw": "Yaw °",
+    "pitch": "Pitch °",
+    "roll": "Roll °",
+    "adjustHint": "In the screen's own axes: right and up along the screen, towards you out of it; yaw turns about its up axis, pitch about its right axis, roll about its centre. Screens attached to it move along.",
+    "unity": {
+      "title": "Unity project",
+      "project": "Project folder",
+      "browse": "Browse",
+      "pickTitle": "Choose the Unity project folder",
+      "scene": "Scene",
+      "editorPath": "Path to Unity.exe",
+      "noProject": "Link a Unity project: the app writes its scripts (UDP receiver, off-axis projection, monitor and camera placement) to Assets/HeadTracking and sets up the head tracking in the scene you choose. Your content in it stays untouched.",
+      "editorFound": "Unity {{version}} found",
+      "editorMissing": "Unity {{version}} not found - enter the path to Unity.exe",
+      "open": "Open in Unity - it updates the scene itself when you switch to it",
+      "closed": "Not open in Unity - the app sets up the scene in the background",
+      "isExported": "Scripts and layout are in the project",
+      "notExported": "Not exported yet",
+      "setup": "Set up scene",
+      "hint": "Set up scene copies the head-tracking scripts and your screen layout into Assets/HeadTracking and adds the rig (tracking origin, screens, cameras) to the chosen scene. Your own content stays as it is.",
+      "autoUpdate": "Send the screen layout to Unity after every change",
+      "switchToUnity": "Switch to Unity - it sets up the scene when it gets the focus.",
+      "buildStarted": "Unity sets up the scene in the background - the first time takes a few minutes.",
+      "building": "Unity is setting up the scene…",
+      "built": "Head tracking is set up in {{scene}}. Open it in Unity and press Play.",
+      "buildFailed": "Setting up the scene failed",
+      "log": "Log: {{path}}",
+      "chooseScene": "Choose the scene",
+      "noSceneChosen": "Choose the scene the head tracking is set up in",
+      "noScenes": "The project has no scene yet - create one in Unity"
+    },
+    "sourceClick": "Click",
+    "captureHintSingle": "Hold the rig's tracked point still at a screen corner and click Capture - the position is averaged over 1.5 s.",
+    "clickStart": "Click the corner in camera A, then the same corner in camera B (hold to zoom).",
+    "clickB": "Now the same corner in camera B.",
+    "clickA": "Now the same corner in camera A.",
+    "clickMeasuring": "Measuring…",
+    "camerasBusy": "The cameras are in use: {{label}}",
+    "camerasTakeOver": "Use them here"
+  }
+}

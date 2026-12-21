@@ -1,0 +1,43 @@
+[project]
+name = "ps3eye"
+version = "0.1.0"
+description = "Head Tracker backend (FastAPI) for the desktop app and headless CLI"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "numpy",
+    # Without GUI: images reach the app as MJPEG. Never install together with
+    # another opencv variant - they share the cv2 module
+    "opencv-python-headless",
+    "pydantic>=2",
+    # camera list with names/device paths (DirectShow/MSMF, also Linux/macOS)
+    "cv2-enumerate-cameras",
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+# PS3 Eye driver: built from source (needs MSVC Build Tools, Cython, numpy).
+# Without it, tests, fake and OpenCV cameras still work.
+# pseyepy imports pillow/h5py when loading but does not declare them.
+ps3eye = [
+    "pseyepy @ git+https://github.com/DasBauert/pseyepy.git@4074bdf98889498ccf208cabe0693aa3ee66f9bd",
+    "pillow",
+    "h5py",
+]
+dev = ["pytest", "httpx2"]
+# Windows installer: bundles the backend into one folder (see backend/packaging/)
+build = ["pyinstaller"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ps3eye*"]
+
+[tool.setuptools.package-data]
+"ps3eye.unity" = ["template/**/*.cs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
