@@ -52,7 +52,7 @@ There are two variants; pick the one that fits your hardware:
 
 The desktop app (Electron + React) guides you through the setup and starts a Python backend
 (FastAPI, OpenCV) that owns the cameras and does the tracking. Every frame, the head position
-is sent as a small UDP packet to Unity.
+is sent as a small UDP packet to Unity or any application you like.
 
 ## Features
 
