@@ -120,6 +120,11 @@ Run these with the project venv (`.venv\Scripts\python`). In the installed app t
 work with `resources\backend\headtracker-backend.exe` in the install folder (by default
 `%LOCALAPPDATA%\Programs\Head Tracker`) instead of `python -m ps3eye`.
 
+## Project status
+
+Head Tracker is a hobby project. It is provided as is, without any promise of updates,
+support or bug fixes. Issues and pull requests are welcome, but may not get an answer.
+
 ## License
 
 [MIT](LICENSE). The PS3 Eye driver [pseyepy](https://github.com/bensondaled/pseyepy) is
