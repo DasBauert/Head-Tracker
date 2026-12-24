@@ -1,13 +1,14 @@
 # Head Tracker
 
-Head tracking with cheap cameras for **Unity**. Head Tracker follows your head with one or two
+Budget Head tracking with cheap cameras for **Unity**. Head Tracker follows your head with one or two
 cameras (PS3 Eye or any webcam) and sends its position to Unity in real time. Unity can then
 render the scene from your eye position, so your monitors act like windows into a 3D world.
 
-> **Beta (0.1):** everything works, but it is still being tested with real setups. Windows only
-> for now.
+Most of the Code is written by Claude and was never reviewed by a real human!
 
-<!-- Demo video / GIF goes here -->
+> **Beta (0.1):** everything works, but I only tested it with my setup. Windows only.
+
+https://github.com/user-attachments/assets/13ab3a59-73ad-414b-b3e9-dbf547abee7e
 
 ## Installation
 
@@ -47,12 +48,20 @@ There are two variants; pick the one that fits your hardware:
 
 | Variant | Hardware | Principle |
 | --- | --- | --- |
-| **Dual camera** | 2 cameras, 1-2 coloured markers on the head (e.g. on a cap) | Both cameras find the marker by its colour; with the two views the app triangulates its 3D position. A second marker gives the head rotation, so the position can be moved from the marker to your eyes. |
+| **Dual camera** | 2 cameras, 1-2 coloured markers on the head | Both cameras find the marker by its colour; with the two views the app triangulates its 3D position. A second marker gives the head rotation, so the position can be moved from the marker to your eyes. |
 | **Single IR** | 1 camera with an IR filter, a small rig with 3 IR LEDs | The camera sees the three LEDs; from their arrangement the app computes the rig's position and rotation, and from that the point between your eyes. |
+
+# What you need
+
+**Markers** At least one marker with a color that doesnt match most of the backgrounds colors. Second marker for the head rotation (optional). I used 2 Ping-Pong balls on a rod, put a 5-Milimeter LED inside them and strapped it to my head. As the LEDs emit light, it is easier to track.
+**Cameras** For the dual cam setup, you need two Cameras. I use the PS3Eye, but that you can connect should work. Keep in mind higher resolution will end up in more delay, but more exact tracking.
+**Calibration Checkerboard** A Checkerboard to calibrate the cameras. I recommend at least A3 Format.
+
+# App
 
 The desktop app (Electron + React) guides you through the setup and starts a Python backend
 (FastAPI, OpenCV) that owns the cameras and does the tracking. Every frame, the head position
-is sent as a small UDP packet to Unity or any application you like.
+is sent as a small UDP packet to Unity or whatever application you make listen on the UDP port.
 
 ## Features
 
@@ -70,6 +79,7 @@ is sent as a small UDP packet to Unity or any application you like.
   lens calibrations follow the physical camera.
 - **Tools:** 3D view, point measurement, benchmark, position logs with analysis, UDP monitor.
 - **Simulated cameras** (`--fake`) to try every page without hardware.
+- **Automatic Labeling** Capture images with the markers removed, to train a model for markerless running.
 
 ## Unity interface
 
@@ -86,7 +96,7 @@ The default target is `127.0.0.1:4242` (changeable in the settings).
 **Scene setup:** on the *Screens & Unity* page, link your Unity project and pick one of its scenes.
 *Set up scene* copies the scripts to `Assets/HeadTracking/` and adds a `Head Tracking Rig` to the
 scene: a UDP receiver, one camera per screen with an off-axis projection (the image follows your
-eye position) and the screen layout you measured. Your own scene content stays untouched;
+eye position) and the screen layout you measured, so everything is set up pretty fast and easy. Your own scene content stays untouched;
 setting it up again only updates the rig.
 
 You can also use just the receiver (`HeadTrackingReceiver.cs`) or read the packet with your own
