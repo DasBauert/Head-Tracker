@@ -51,13 +51,13 @@ There are two variants; pick the one that fits your hardware:
 | **Dual camera** | 2 cameras, 1-2 coloured markers on the head | Both cameras find the marker by its colour; with the two views the app triangulates its 3D position. A second marker gives the head rotation, so the position can be moved from the marker to your eyes. |
 | **Single IR** | 1 camera with an IR filter, a small rig with 3 IR LEDs | The camera sees the three LEDs; from their arrangement the app computes the rig's position and rotation, and from that the point between your eyes. |
 
-# What you need
+## What you need
 
-**Markers** At least one marker with a color that doesnt match most of the backgrounds colors. Second marker for the head rotation (optional). I used 2 Ping-Pong balls on a rod, put a 5-Milimeter LED inside them and strapped it to my head. As the LEDs emit light, it is easier to track.
-**Cameras** For the dual cam setup, you need two Cameras. I use the PS3Eye, but that you can connect should work. Keep in mind higher resolution will end up in more delay, but more exact tracking.
-**Calibration Checkerboard** A Checkerboard to calibrate the cameras. I recommend at least A3 Format.
+- **Markers** At least one marker with a color that doesnt match most of the backgrounds colors. Second marker for the head rotation (optional). I used 2 Ping-Pong balls on a rod, put a 5-Milimeter LED inside them and strapped it to my head. As the LEDs emit light, it is easier to track.
+- **Cameras** For the dual cam setup, you need two Cameras. I use the PS3Eye, but that you can connect should work. Keep in mind higher resolution will end up in more delay, but more exact tracking.
+- **Calibration Checkerboard** A Checkerboard to calibrate the cameras. I recommend at least A3 Format.
 
-# App
+## App
 
 The desktop app (Electron + React) guides you through the setup and starts a Python backend
 (FastAPI, OpenCV) that owns the cameras and does the tracking. Every frame, the head position
